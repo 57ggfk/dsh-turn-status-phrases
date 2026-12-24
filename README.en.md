@@ -1,10 +1,12 @@
 # DSH Turn Status Phrases
 
-A DSH Web plugin / Cordis bundle for replacing the static `turnStatus` text with rotating custom status phrases while a model or agent is working.
+A DSH Web plugin / Cordis bundle for replacing the static DSH turn status text with rotating custom status phrases while a model or agent is working.
 
 Keywords: DSH plugin, DeepSeek Harness plugin, DSH Web extension, Cordis plugin, turn status phrases.
 
 ## Installation
+
+Requires DSH `0.3.0-rc.4` or another `0.3.x` release.
 
 Run the following command from the plugin directory:
 
@@ -13,6 +15,8 @@ dsh plugin --profile web add .
 ```
 
 Restart DSH Web and enable **Turn status phrases** in the settings. The default library is **Chinese Mythology**.
+
+DSH 0.3 uses React 19 and provides React through its browser module table; the plugin does not need its own React installation.
 
 ## Preview
 
@@ -27,6 +31,7 @@ While a model or agent is working, the status text rotates through the selected 
 ## Features
 
 - Rotates phrases while a model or agent is working. The display duration is based on the phrase's UTF-8 byte length: 100 ms per byte, clamped between 1.8 and 8 seconds. The same phrase is not shown twice in a row when alternatives are available.
+- Adapts to DSH 0.3 `RunningStatus` / `TextShimmer` nodes while retaining the legacy `turnStatus` fallback. Reapplies phrases when the host refreshes its timer label and restores native text when the plugin is disabled, enters the `holding` state, or unloads.
 - Includes eight built-in libraries: Chinese Mythology, Claude Code, Chinese Modal Words, Classical Chinese Interjections, Journey to the West, Romance of the Three Kingdoms, Niulai Meme, and China Slogans.
 - Provides a settings page for switching libraries, pausing dynamic phrases, and viewing the current library in a copyable read-only text area.
 - Stores configuration only in the current browser's local storage. No data is uploaded.
@@ -36,8 +41,8 @@ While a model or agent is working, the status text rotates through the selected 
 
 Requirements:
 
-- Node.js 18 or later
-- A DSH Web environment that supports client module injection
+- Node.js 24 or later (the development toolchain; DSH 0.3 itself requires Node.js `^24.22.3 || >=26.13.1`)
+- DSH `0.3.0-rc.4` or another compatible `0.3.x` Web environment
 
 Install dependencies and run the test suite:
 

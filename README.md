@@ -1,10 +1,12 @@
 # DSH Turn Status Phrases
 
-一个面向 [DeepSeek Harness](https://github.com/deepseek-ai) 的 DSH Web plugin / Cordis bundle。它让 DSH Web 的 `turnStatus` 状态文字变成持续变化的自定义轮次状态短语。
+一个面向 [DeepSeek Harness](https://github.com/deepseek-ai) 的 DSH Web plugin / Cordis bundle。它让 DSH Web 的工作轮次状态文字变成持续变化的自定义轮次状态短语。
 
 Keywords: DSH plugin, DeepSeek Harness plugin, DSH Web extension, Cordis plugin, turn status phrases.
 
 ## 安装
+
+需要 DSH `0.3.0-rc.4` 或同一 `0.3.x` 系列版本。
 
 在插件目录执行：
 
@@ -13,6 +15,8 @@ dsh plugin --profile web add .
 ```
 
 重启 DSH Web 后，在设置中打开“轮次状态短语”。默认词库为“中国神话”。
+
+DSH 0.3 使用 React 19，并通过宿主提供的浏览器模块表共享 React；插件不需要单独安装 React。
 
 ## 界面预览
 
@@ -27,6 +31,7 @@ dsh plugin --profile web add .
 ## 功能
 
 - 模型或智能体工作期间按短语的 UTF-8 字节数轮换，按每字节 100 毫秒计算，最短 1.8 秒，最长 8 秒；不会连续显示同一句。
+- 适配 DSH 0.3 的 `RunningStatus` / `TextShimmer` 状态节点，同时保留旧版 `turnStatus` 节点的回退支持；宿主刷新计时文案时会重新接管，停用插件、进入 `holding` 状态或卸载时还原原生文本。
 - 内置“中国神话”词库，包含嫦娥奔月、精卫填海、夸父逐日、后羿射日、女娲补天等。
 - 内置“Claude Code”词库，收录 Claude Code CLI 的 187 条 spinner 状态词，如 Pondering、Noodling、Musing 等。
 - 设置页支持切换词库、暂停动态短语和查看可复制的词库内容；自定义词库编辑功能正在开发中。
