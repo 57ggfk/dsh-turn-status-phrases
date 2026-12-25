@@ -6,7 +6,7 @@ Keywords: DSH plugin, DeepSeek Harness plugin, DSH Web extension, Cordis plugin,
 
 ## Installation
 
-Requires DSH `0.3.0-rc.4` or another `0.3.x` release.
+Requires DSH `0.3.0-rc.4` or a later release (verified through `0.4.0-alpha.1`).
 
 Run the following command from the plugin directory:
 
@@ -42,7 +42,7 @@ While a model or agent is working, the status text rotates through the selected 
 Requirements:
 
 - Node.js 24 or later (the development toolchain; DSH 0.3 itself requires Node.js `^24.22.3 || >=26.13.1`)
-- DSH `0.3.0-rc.4` or another compatible `0.3.x` Web environment
+- DSH `0.3.0-rc.4` or a later compatible Web environment (verified through `0.4.0-alpha.1`)
 
 Install dependencies and run the test suite:
 

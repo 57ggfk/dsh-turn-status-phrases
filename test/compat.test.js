@@ -443,7 +443,7 @@ test("manifest targets DSH 0.3 shared modules and React 19", () => {
     "@deepseek-ai/dsh-client-ui-slots",
     "@deepseek-ai/dsh-client-locale"
   ]);
-  assert.equal(manifest.engines.dsh, ">=0.3.0-rc.4 <0.4.0");
+  assert.equal(manifest.engines.dsh, ">=0.3.0-rc.4 <0.5.0");
   assert.equal(manifest.peerDependencies["@deepseek-ai/dsh-client-runtime"], undefined);
   assert.equal(manifest.peerDependencies.react, "^19.3.1");
   assert.equal(lockfile.packages[""].peerDependencies["@deepseek-ai/dsh-client-runtime"], undefined);

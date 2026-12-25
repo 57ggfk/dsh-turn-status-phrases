@@ -6,7 +6,7 @@ Keywords: DSH plugin, DeepSeek Harness plugin, DSH Web extension, Cordis plugin,
 
 ## 安装
 
-需要 DSH `0.3.0-rc.4` 或同一 `0.3.x` 系列版本。
+需要 DSH `0.3.0-rc.4` 及以上版本（已验证至 `0.4.0-alpha.1`）。
 
 在插件目录执行：
 
